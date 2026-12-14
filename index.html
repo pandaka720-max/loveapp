@@ -1,235 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Для моей любимой 💖</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fff5f8"><title>Для моей любимой 💖</title>
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
-      min-height: 100vh;
-      color: #4a2c35;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    .heart-bg {
-      position: fixed;
-      top: -10%;
-      font-size: 20px;
-      opacity: 0.6;
-      animation: fall 7s linear infinite;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    @keyframes fall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
-      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-    }
-
-    header {
-      text-align: center;
-      padding: 15px 10px 5px;
-      z-index: 1;
-    }
-
-    header h1 {
-      font-size: 22px;
-      color: #d6335c;
-      text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
-    }
-
-    .tabs-container {
-      display: flex;
-      justify-content: space-around;
-      background: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(8px);
-      margin: 10px 15px;
-      padding: 5px;
-      border-radius: 25px;
-      box-shadow: 0 4px 15px rgba(255, 75, 114, 0.15);
-      z-index: 1;
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 10px 5px;
-      border: none;
-      background: transparent;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #884b5e;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .tab-btn.active {
-      background: #ff4b72;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(255, 75, 114, 0.3);
-      transform: scale(1.02);
-    }
-
-    .content {
-      flex: 1;
-      padding: 10px 15px 30px;
-      z-index: 1;
-    }
-
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.4s ease forwards;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card-container {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      padding: 15px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      text-align: center;
-    }
-
-    .card-image-wrapper {
-      width: 100%;
-      height: 320px;
-      border-radius: 15px;
-      overflow: hidden;
-      margin-bottom: 15px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      background: #ffd3dd;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .card-image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .card-text {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.4;
-      color: #5a2232;
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 15px;
-    }
-
-    .next-btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #ff4b72, #ff758c);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(255, 75, 114, 0.3);
-      transition: transform 0.1s ease, box-shadow 0.2s ease;
-    }
-
-    .next-btn:active {
-      transform: scale(0.97);
-    }
-  </style>
-</head>
-<body>
-
-  <div id="hearts-container"></div>
-
-  <header>
-    <h1>Для моей любимой 💖</h1>
-  </header>
-
-  <div class="tabs-container">
-    <button class="tab-btn active" onclick="switchTab(event, 'compliments')">
-      <span>🌸</span> Комплименты
-    </button>
-    <button class="tab-btn" onclick="switchTab(event, 'care')">
-      <span>🧸</span> Забота
-    </button>
-    <button class="tab-btn" onclick="switchTab(event, 'memories')">
-      <span>📸</span> Память
-    </button>
-  </div>
-
-  <div class="content">
-
-    <div id="tab-compliments" class="tab-content active">
-      <div class="card-container">
-        <div class="card-image-wrapper">
-          <img id="img-compliments" class="card-image" src="" alt="Фото">
-        </div>
-        <div id="text-compliments" class="card-text"></div>
-        <button class="next-btn" onclick="nextSlide('compliments')">Еще комплимент 💕</button>
-      </div>
-    </div>
-
-    <div id="tab-care" class="tab-content">
-      <div class="card-container">
-        <div class="card-image-wrapper">
-          <img id="img-care" class="card-image" src="" alt="Фото">
-        </div>
-        <div id="text-care" class="card-text"></div>
-        <button class="next-btn" onclick="nextSlide('care')">Ещё забота 🌷</button>
-      </div>
-    </div>
-
-    <div id="tab-memories" class="tab-content">
-      <div class="card-container">
-        <div class="card-image-wrapper">
-          <img id="img-memories" class="card-image" src="" alt="Фото">
-        </div>
-        <div id="text-memories" class="card-text"></div>
-        <button class="next-btn" onclick="nextSlide('memories')">Ещё воспоминание ✨</button>
-      </div>
-    </div>
-
-  </div>
-
-  <script>
-    var tg = window.Telegram ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    var data = {
+<style>
+:root{--pink:#ec5b86;--pink2:#ff8eaa;--ink:#593443;--muted:#9b7180;--paper:rgba(255,255,255,.88);--line:#f5dce5;--shadow:0 12px 34px rgba(143,65,91,.11)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 0%,#ffe1ea 0,transparent 38%),linear-gradient(145deg,#fff8fa,#fce7ee);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:720px;margin:auto;padding:16px 14px 34px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 2px 18px}.brand h1{font-size:23px;margin:0;color:#c94370}.brand p{margin:5px 0 0;font-size:12px;color:var(--muted)}.heart{font-size:30px;filter:drop-shadow(0 4px 7px #f5b6c9)}
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}.nav button{border:1px solid #f4d6e0;background:#ffffffb8;color:#875368;border-radius:15px;padding:11px 5px;font-size:12px;font-weight:700;box-shadow:0 3px 10px #b65c7810}.nav button.active{background:linear-gradient(135deg,var(--pink),var(--pink2));color:white;border-color:transparent;box-shadow:0 7px 16px #e65d8738}
+.page{display:none;animation:up .2s ease}.page.active{display:block}@keyframes up{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}.panel{background:var(--paper);border:1px solid #fff;border-radius:22px;padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(12px);margin-bottom:13px}.section-title{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 14px}.hero-photo{height:min(62vh,440px);min-height:230px;background:#fbe0e9;border-radius:16px;overflow:hidden;display:grid;place-items:center;margin-bottom:14px}.hero-photo img{width:100%;height:100%;object-fit:cover}.slide-text{font-size:16px;font-weight:700;line-height:1.5;text-align:center;min-height:48px;display:grid;place-items:center;margin:8px 2px 14px;white-space:pre-wrap}.actions{display:flex;gap:9px}.btn{border:0;border-radius:14px;padding:12px 14px;font-weight:750;font-size:14px;background:#f9e6ed;color:#92516a}.btn.primary{background:linear-gradient(135deg,var(--pink),var(--pink2));color:white;box-shadow:0 5px 13px #e65d8730}.btn:disabled{opacity:.45;cursor:not-allowed}.actions .btn{flex:1}.counter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.stat{padding:15px 10px;text-align:center;background:#fff4f7;border:1px solid var(--line);border-radius:16px}.stat strong{display:block;font-size:25px;color:#d84d7a}.stat span{font-size:11px;color:var(--muted)}.counter-total{text-align:center;font-size:13px;color:#8e5b6e;margin-top:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border:1px solid var(--line);background:#fff8fa;border-radius:16px;padding:14px;text-align:left;color:var(--ink)}.tile strong{display:block;margin-bottom:4px}.tile small{color:var(--muted)}.notice{padding:12px;border-radius:13px;background:#fff2f6;color:#96556e;font-size:13px;margin:10px 0}.empty{text-align:center;padding:28px 12px;color:var(--muted)}.footer{text-align:center;color:#bd91a1;font-size:11px;padding:10px}
+@media(min-width:560px){.nav{grid-template-columns:repeat(3,1fr)}.hero-photo{height:430px}.counter{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><main class="app">
+<header class="top"><div class="brand"><h1>Для моей любимой принцессы 💖</h1><p>Наш маленький мир воспоминаний</p></div><div class="heart">💗</div></header>
+<nav class="nav" id="nav">
+<button class="active" data-page="counter">⏳ Счётчик</button><button data-page="compliments">🌸 Комплименты</button><button data-page="care">🧸 Забота</button><button data-page="memories">📸 Память</button><button data-page="cats">🐱 Котик</button>
+</nav>
+<section class="page active" id="page-counter"><div class="panel"><h2 class="section-title">Сколько мы вместе 💞</h2><p class="sub">Каждая минута — часть нашей истории</p><div class="counter" id="counter-stats"></div><div class="counter-total" id="counter-total"></div><div class="notice" id="next-month"></div><div class="sub" style="text-align:center;margin:0">Вместе с 24.01.2026 в 20:00</div></div></section>
+<section class="page" id="page-compliments"><div class="panel"><h2 class="section-title">Комплименты 🌸</h2><p class="sub" id="count-compliments"></p><div class="hero-photo"><img id="img-compliments" alt="Фото" loading="lazy"></div><div class="slide-text" id="text-compliments"></div><div class="actions"><button class="btn" onclick="prevSlide('compliments')">← Назад</button><button class="btn primary" onclick="nextSlide('compliments')">Ещё комплимент 💕</button></div></div></section>
+<section class="page" id="page-care"><div class="panel"><h2 class="section-title">Забота 🧸</h2><p class="sub" id="count-care"></p><div class="hero-photo"><img id="img-care" alt="Фото" loading="lazy"></div><div class="slide-text" id="text-care"></div><div class="actions"><button class="btn" onclick="prevSlide('care')">← Назад</button><button class="btn primary" onclick="nextSlide('care')">Ещё забота 🌷</button></div></div></section>
+<section class="page" id="page-memories"><div class="panel"><h2 class="section-title">Наши воспоминания 📸</h2><p class="sub" id="count-memories"></p><div class="hero-photo"><img id="img-memories" alt="Фото" loading="lazy"></div><div class="slide-text" id="text-memories"></div><div class="actions"><button class="btn" onclick="prevSlide('memories')">← Назад</button><button class="btn primary" onclick="nextSlide('memories')">Ещё воспоминание ✨</button></div></div></section>
+<section class="page" id="page-cats"><div class="panel"><h2 class="section-title">Фотки котика 🐱</h2><p class="sub" id="count-cats"></p><div class="hero-photo"><img id="img-cats" alt="Котик" loading="lazy"></div><div class="slide-text" id="text-cats">Самый милый котик 💗</div><div class="actions"><button class="btn" onclick="prevSlide('cats')">← Назад</button><button class="btn primary" onclick="nextSlide('cats')">Ещё фото 🐾</button></div></div></section>
+<div class="footer">Сделано с любовью 💗</div></main>
+<script>
+const data = {
       compliments: [
         { text: "Ты делаешь мой мир ярче просто тем, что ты есть 🩷", img: "photos/compliment1.jpg" },
         { text: "Ты самая лучшая девушка 🩷", img: "photos/compliment2.jpg" },
@@ -276,54 +70,12 @@
         { text: "Помнишь, когда мы гуляли по кладбищю? 🩷", img: "photos/love19.jpg" }
       ]
     };
-
-    var indices = { compliments: 0, care: 0, memories: 0 };
-
-    function switchTab(e, tabName) {
-      var buttons = document.querySelectorAll('.tab-btn');
-      var contents = document.querySelectorAll('.tab-content');
-
-      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
-      for (var j = 0; j < contents.length; j++) contents[j].classList.remove('active');
-
-      if (e && e.currentTarget) e.currentTarget.classList.add('active');
-      document.getElementById('tab-' + tabName).classList.add('active');
-    }
-
-    function renderSlide(category) {
-      var item = data[category][indices[category]];
-      var imgEl = document.getElementById('img-' + category);
-      imgEl.src = item.img;
-      document.getElementById('text-' + category).innerText = item.text;
-    }
-
-    function nextSlide(category) {
-      indices[category] = (indices[category] + 1) % data[category].length;
-      renderSlide(category);
-    }
-
-    function createHearts() {
-      var container = document.getElementById('hearts-container');
-      var heartIcons = ['💖', '💗', '🌸', '✨', '🩷'];
-
-      for (var i = 0; i < 15; i++) {
-        var heart = document.createElement('div');
-        heart.className = 'heart-bg';
-        heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
-        heart.style.left = (Math.random() * 100) + 'vw';
-        heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
-        heart.style.animationDelay = (Math.random() * 5) + 's';
-        heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
-        container.appendChild(heart);
-      }
-    }
-
-    window.onload = function() {
-      renderSlide('compliments');
-      renderSlide('care');
-      renderSlide('memories');
-      createHearts();
-    };
-  </script>
-</body>
-</html>
+const catPhotos=Array.from({length:10},(_,i)=>({text:'Самый милый котик 💗',img:`photos/cat${i+1}.jpg`}));
+const indices={compliments:0,care:0,memories:0,cats:0};
+function showPage(name){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));if(name==='counter')updateCounter();}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function renderSlide(key){const list=key==='cats'?catPhotos:data[key];if(!list?.length)return;const item=list[indices[key]];const suffix=key==='cats'?'cats':key;document.getElementById('img-'+suffix).src=item.img;document.getElementById('text-'+suffix).textContent=item.text||' ';const count=document.getElementById('count-'+suffix);if(count)count.textContent=`${indices[key]+1} из ${list.length}`;}
+function nextSlide(key){const list=key==='cats'?catPhotos:data[key];indices[key]=(indices[key]+1)%list.length;renderSlide(key)}function prevSlide(key){const list=key==='cats'?catPhotos:data[key];indices[key]=(indices[key]-1+list.length)%list.length;renderSlide(key)}
+function updateCounter(){const start=new Date(2026,0,24,20,0,0),now=new Date();let months=(now.getFullYear()-start.getFullYear())*12+now.getMonth()-start.getMonth();let anchor=new Date(start);anchor.setMonth(anchor.getMonth()+months);if(anchor>now){months--;anchor=new Date(start);anchor.setMonth(anchor.getMonth()+months)}let next=new Date(start);next.setMonth(next.getMonth()+months+1);let remaining=Math.max(0,next-now),days=Math.floor(remaining/86400000),hours=Math.floor(remaining%86400000/3600000),mins=Math.floor(remaining%3600000/60000);let elapsed=now-start,totalDays=Math.floor(elapsed/86400000),rem=elapsed%86400000;let parts={months,days:Math.floor((now-anchor)/86400000),hours:Math.floor(rem/3600000),minutes:Math.floor(rem%3600000/60000)};document.getElementById('counter-stats').innerHTML=Object.entries({Месяцев:parts.months,Дней:parts.days,Часов:parts.hours,Минут:parts.minutes}).map(([k,v])=>`<div class="stat"><strong>${v}</strong><span>${k}</span></div>`).join('');document.getElementById('counter-total').textContent=`Это уже ${totalDays} дней вместе 💗`;document.getElementById('next-month').textContent=`До следующего месяца: ${days} дн. ${hours} час. ${mins} мин.`;}
+Object.keys(data).forEach(renderSlide);renderSlide('cats');updateCounter();setInterval(updateCounter,15000);
+</script></body></html>
